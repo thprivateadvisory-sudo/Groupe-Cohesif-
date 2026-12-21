@@ -1134,11 +1134,12 @@ nav.compact .nav-logo img { height:46px; }
 .nr-hero .s-title { font-size:clamp(40px,6vw,72px); }
 .nr-ctas { display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:36px; }
 .nr-cta-line { font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--navy); text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:4px; }
-.nr-why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
-.nr-why-c { background:var(--white); border:1px solid var(--line); padding:32px 28px; }
-.nr-why-c b { font-family:'Barlow Condensed',sans-serif; color:var(--gold); letter-spacing:2px; font-size:12px; }
-.nr-why-c h3 { font-family:'Playfair Display',serif; font-weight:400; font-size:21px; color:var(--navy); margin:12px 0 10px; }
-.nr-why-c p { font-size:14px; font-weight:300; line-height:1.7; color:var(--ink2); }
+.nr-facts { background:var(--navy); color:var(--white); }
+.nr-facts-row { display:grid; grid-template-columns:repeat(4,1fr); padding:0 52px; }
+.nr-facts-row div { padding:34px 28px; border-left:1px solid rgba(255,255,255,.12); }
+.nr-facts-row div:first-child { border-left:0; padding-left:0; }
+.nr-facts-row b { display:block; font-family:'Playfair Display',serif; font-weight:400; font-size:24px; color:var(--white); margin-bottom:6px; }
+.nr-facts-row span { font-size:13px; font-weight:300; color:rgba(255,255,255,.68); line-height:1.5; }
 .nr-jobs { margin-top:40px; }
 .nr-job { background:var(--white); border:1px solid var(--line); }
 .nr-job summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:20px; padding:22px 28px; }
@@ -1151,21 +1152,52 @@ nav.compact .nav-logo img { height:46px; }
 .nr-job-body .cta-gold { margin-top:22px; border:0; cursor:pointer; }
 .nr-paper { background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .nr-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-.nr-form input[type=file] { padding:10px; background:var(--white); }
-.nr-metiers { border:0; padding:0; margin:0; min-width:0; }
-.nr-metiers legend { font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--slate); margin-bottom:8px; }
-.nr-checks { display:flex; flex-wrap:wrap; gap:6px; }
-.nr-checks label { display:flex; align-items:center; gap:7px; padding:8px 12px; background:var(--white); border:1px solid var(--line); font-size:13px; color:var(--ink); cursor:pointer; text-transform:none; letter-spacing:0; font-family:inherit; font-weight:400; }
-.fld .nr-checks input { width:16px; height:16px; min-height:0; padding:0; border:0; flex:none; margin:0; accent-color:var(--navy); }
-.nr-checks label:has(input:checked) { border-color:var(--navy); background:var(--paper); }
-.nr-msg { font-size:14px; margin-top:12px; min-height:1em; }
+/* Formulaires */
+.pf { background:var(--white); border:1px solid var(--line); padding:40px 44px; display:flex; flex-direction:column; gap:30px; }
+.pf-sec { border:0; padding:0; margin:0; min-width:0; }
+.pf-sec + .pf-sec { border-top:1px solid var(--line); padding-top:28px; }
+.pf-sec legend { float:left; width:100%; font-family:'Playfair Display',serif; font-size:20px; color:var(--navy); margin-bottom:18px; padding:0; }
+.pf-sec legend + * { clear:both; }
+.pf-sec legend i, .pf-f label i { color:var(--gold); font-style:normal; }
+.pf-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; }
+.pf-2 { grid-column:1 / -1; }
+.pf-f { display:flex; flex-direction:column; gap:7px; min-width:0; }
+.pf-f label { font-size:13px; font-weight:500; color:var(--ink); }
+.pf-f label span { font-weight:300; color:var(--slate); margin-left:4px; }
+.pf-f small { font-size:12px; color:var(--slate); font-weight:300; }
+.pf-f input, .pf-f select, .pf-f textarea { font:inherit; font-size:15px; color:var(--ink); background:var(--white); border:1px solid #d5dae2; border-radius:2px; padding:12px 14px; width:100%; transition:border-color .15s, box-shadow .15s; }
+.pf-f select { appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--slate) 50%),linear-gradient(135deg,var(--slate) 50%,transparent 50%); background-position:calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size:5px 5px; background-repeat:no-repeat; padding-right:40px; }
+.pf-f textarea { resize:vertical; min-height:110px; line-height:1.6; }
+.pf-f input:focus, .pf-f select:focus, .pf-f textarea:focus { outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(11,28,61,.08); }
+.pf-f input.err { border-color:#b3261e; }
+.pf-f input::placeholder, .pf-f textarea::placeholder { color:#aab3c0; }
+.pf-file { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; padding:26px 20px; border:1px dashed #c3cad5; background:var(--off); cursor:pointer; text-align:center; transition:border-color .15s, background .15s; }
+.pf-file:hover, .pf-file:focus-within { border-color:var(--navy); background:var(--white); }
+.pf-file input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.pf-file-t { font-size:14px; font-weight:500; color:var(--navy); }
+.pf-file-s { font-size:12px; color:var(--slate); }
+.pf-file.on { border-style:solid; border-color:var(--navy); background:var(--white); }
+.pf-metiers { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:22px 28px; }
+.pf-mg p { font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.pf-mg label, .pf-ok { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--ink); line-height:1.4; padding:5px 0; cursor:pointer; }
+.pf-ok { font-size:13px; color:var(--ink2); font-weight:300; padding:0; }
+.pf-mg input, .pf-ok input { appearance:none; flex:none; width:17px; height:17px; margin-top:1px; border:1px solid #b9c1cd; border-radius:2px; background:var(--white); display:grid; place-content:center; cursor:pointer; }
+.pf-mg input::after, .pf-ok input::after { content:''; width:9px; height:5px; border:solid var(--white); border-width:0 0 2px 2px; transform:rotate(-45deg) translate(1px,-1px); opacity:0; }
+.pf-mg input:checked, .pf-ok input:checked { background:var(--navy); border-color:var(--navy); }
+.pf-mg input:checked::after, .pf-ok input:checked::after { opacity:1; }
+.pf-mg input:focus-visible, .pf-ok input:focus-visible { outline:2px solid var(--navy); outline-offset:2px; }
+.pf-foot { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; }
+.pf-btn { font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; background:var(--navy); color:var(--white); border:0; padding:17px 34px; cursor:pointer; transition:background .2s; }
+.pf-btn:hover { background:var(--navy2); } .pf-btn:disabled { opacity:.6; cursor:wait; }
+.nr-msg { font-size:14px; margin:0; }
 .nr-msg.ok { color:#1d6b3c; } .nr-msg.err { color:#a32b2b; }
 .nr-done { background:var(--white); border:1px solid var(--line); padding:40px 32px; text-align:center; }
 .nr-done strong { font-family:'Playfair Display',serif; font-weight:400; font-size:26px; color:var(--navy); display:block; margin-bottom:10px; }
-@media (max-width:1000px) { .nr-why-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:1100px) { .nr-facts-row { grid-template-columns:1fr 1fr; } .nr-facts-row div:nth-child(3) { border-left:0; padding-left:0; } .pf { padding:32px 28px; } }
 @media (max-width:640px) {
   .nr-hero { padding:130px 28px 56px; }
-  .nr-why-grid { grid-template-columns:1fr; }
+  .nr-facts-row { grid-template-columns:1fr; padding:8px 28px; } .nr-facts-row div { border-left:0; padding:18px 0; border-top:1px solid rgba(255,255,255,.12); } .nr-facts-row div:first-child { border-top:0; }
+  .pf { padding:26px 20px; gap:26px; } .pf-grid { grid-template-columns:1fr; } .pf-btn { width:100%; }
   .nr-job summary { grid-template-columns:1fr auto; padding:18px; gap:10px; }
   .nr-job summary .job-pole-tag { grid-column:1; justify-self:start; }
   .nr-job-body { padding:6px 18px 22px; }
@@ -1214,24 +1246,22 @@ nav.compact .nav-logo img { height:46px; }
 <section class="nr-hero" aria-label="Nous rejoindre">
   <div class="max">
     <div class="s-eyebrow"><div class="s-eyebrow-line"></div><span>Nous rejoindre</span></div>
-    <h1 class="s-title">Construisez<br><em>la suite</em><br>avec nous</h1>
-    <p class="s-sub">Dix pôles, une même exigence. Nous recrutons des personnes engagées et nous travaillons avec des artisans et sous-traitants de confiance partout en France.</p>
+    <h1 class="s-title">Rejoindre<br><em>le Groupe Cohesif</em></h1>
+    <p class="s-sub">Le groupe réunit dix sociétés : BTP, énergie, automobile, leasing, commerce et services. Nous recrutons pour nos équipes et confions des chantiers à des entreprises partenaires dans toute la France.</p>
     <div class="nr-ctas">
       <a href="#offres" class="cta-gold">Voir les offres</a>
       <a href="#postuler" class="nr-cta-line">Candidature spontanée</a>
-      <a href="#sous-traitants" class="nr-cta-line">Devenir sous-traitant</a>
+      <a href="#sous-traitants" class="nr-cta-line">Référencer mon entreprise</a>
     </div>
   </div>
 </section>
 
-<section class="s-pad nr-why" aria-label="Pourquoi nous rejoindre">
-  <div class="max">
-    <div class="nr-why-grid">
-      <div class="nr-why-c rv"><b>01</b><h3>Un groupe qui grandit</h3><p>Dix pôles complémentaires : vous évoluez vite, avec des responsabilités réelles.</p></div>
-      <div class="nr-why-c rv"><b>02</b><h3>Des résultats récompensés</h3><p>Fixe, commissions et primes selon les postes : votre travail se voit sur votre fiche de paie.</p></div>
-      <div class="nr-why-c rv"><b>03</b><h3>Une équipe proche</h3><p>Une direction accessible, des décisions rapides, des outils modernes pour travailler.</p></div>
-      <div class="nr-why-c rv"><b>04</b><h3>Tous les profils</h3><p>CDI, alternance, stage, agent commercial indépendant : nous regardons chaque candidature.</p></div>
-    </div>
+<section class="nr-facts" aria-label="Le groupe en bref">
+  <div class="max nr-facts-row">
+    <div><b>10</b><span>sociétés dans le groupe</span></div>
+    <div><b>Paris 15<sup>e</sup></b><span>siège, interventions partout en France</span></div>
+    <div><b>Direct</b><span>chaque candidature est lue par la direction</span></div>
+    <div><b>CDI · alternance · indépendant</b><span>selon les postes</span></div>
   </div>
 </section>
 
@@ -1257,47 +1287,50 @@ nav.compact .nav-logo img { height:46px; }
     <div class="contact-layout">
       <div class="rv">
         <div class="s-eyebrow"><div class="s-eyebrow-line"></div><span>Postuler</span></div>
-        <h2 class="s-title">Envoyez<br><em>votre candidature</em></h2>
-        <p class="s-sub">Pour une offre ou en candidature spontanée. Votre candidature arrive directement à la direction, qui vous répond rapidement.</p>
+        <h2 class="s-title">Déposer<br><em>une candidature</em></h2>
+        <p class="s-sub">Pour une offre publiée ou en candidature spontanée. Votre dossier est transmis directement à la direction du groupe.</p>
         <div class="contact-info-blocks">
-          <div class="cinfo"><div class="cinfo-l">Étape 1</div><div class="cinfo-v">Vous envoyez votre candidature</div><div class="cinfo-s">CV conseillé (PDF, Word ou photo)</div></div>
+          <div class="cinfo"><div class="cinfo-l">Étape 1</div><div class="cinfo-v">Étude du dossier</div><div class="cinfo-s">Par la direction du groupe</div></div>
           <div class="cinfo"><div class="cinfo-l">Étape 2</div><div class="cinfo-v">Un premier échange</div><div class="cinfo-s">Par téléphone ou en visio</div></div>
           <div class="cinfo"><div class="cinfo-l">Étape 3</div><div class="cinfo-v">Un entretien, puis une réponse</div><div class="cinfo-s">Dans tous les cas, nous vous répondons</div></div>
         </div>
       </div>
-      <form class="contact-form rv2 nr-form" id="nr-cand" action="https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/candidature" method="POST" enctype="multipart/form-data">
+      <form class="pf rv2" id="nr-cand" action="https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/candidature" method="POST" enctype="multipart/form-data" novalidate>
         <input type="hidden" name="_next" value="https://groupecohesif.fr/nous-rejoindre.html#merci">
         <input type="hidden" name="page" value="https://groupecohesif.fr/nous-rejoindre.html">
         <div class="nr-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-        <div class="fld"><label for="c-offre">Poste</label>
-          <select id="c-offre" name="offre"><option value="">Candidature spontanée</option></select></div>
-        <div class="fld" id="c-pole-f"><label for="c-pole">Pôle qui vous intéresse</label>
-          <select id="c-pole" name="pole">
-            <option value="groupe">Peu importe / Groupe</option>
-            <option value="commerce">Cohesif Commerce</option><option value="access">Cohesif Access</option><option value="btp">Cohesif BTP</option>
-            <option value="auto">Cohesif Auto</option><option value="energy">Cohesif Energy</option><option value="agro">Cohesif Agro</option>
-            <option value="negoce">Cohesif Négoce</option><option value="sport">Cohesif Sport</option><option value="net">Cohesif Net</option><option value="leasing">Cohesif Leasing</option>
-          </select></div>
-        <div class="form-row">
-          <div class="fld"><label for="c-prenom">Prénom *</label><input type="text" id="c-prenom" name="prenom" required autocomplete="given-name"></div>
-          <div class="fld"><label for="c-nom">Nom *</label><input type="text" id="c-nom" name="nom" required autocomplete="family-name"></div>
-        </div>
-        <div class="form-row">
-          <div class="fld"><label for="c-email">E-mail *</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
-          <div class="fld"><label for="c-tel">Téléphone *</label><input type="tel" id="c-tel" name="telephone" required autocomplete="tel"></div>
-        </div>
-        <div class="form-row">
-          <div class="fld"><label for="c-ville">Ville</label><input type="text" id="c-ville" name="ville" autocomplete="address-level2"></div>
-          <div class="fld"><label for="c-dispo">Disponible à partir de</label><input type="text" id="c-dispo" name="dispo" placeholder="Ex. : tout de suite, mars 2027"></div>
-        </div>
-        <div class="fld"><label for="c-cv">CV (PDF, Word ou photo, 8 Mo max)</label><input type="file" id="c-cv" name="cv" accept=".pdf,.doc,.docx,.odt,.rtf,.jpg,.jpeg,.png"></div>
-        <div class="fld"><label for="c-lien">Profil LinkedIn ou site (facultatif)</label><input type="url" id="c-lien" name="lien" placeholder="https://"></div>
-        <div class="fld"><label for="c-msg">Quelques mots sur vous</label><textarea id="c-msg" name="message" placeholder="Votre parcours, ce qui vous motive…"></textarea></div>
-        <div class="form-foot">
-          <button type="submit" class="form-submit">Envoyer ma candidature</button>
-          <p class="form-note">Vos données servent uniquement à étudier votre candidature et sont supprimées si elle n’aboutit pas.</p>
-        </div>
-        <p class="nr-msg" role="status" aria-live="polite"></p>
+        <fieldset class="pf-sec"><legend>Le poste</legend>
+          <div class="pf-grid">
+            <div class="pf-f pf-2"><label for="c-offre">Offre</label><select id="c-offre" name="offre"><option value="">Candidature spontanée</option></select></div>
+            <div class="pf-f pf-2" id="c-pole-f"><label for="c-pole">Société qui vous intéresse</label>
+              <select id="c-pole" name="pole">
+                <option value="groupe">Indifférent</option>
+                <option value="commerce">Cohesif Commerce</option><option value="access">Cohesif Access</option><option value="btp">Cohesif BTP</option>
+                <option value="auto">Cohesif Auto</option><option value="energy">Cohesif Energy</option><option value="agro">Cohesif Agro</option>
+                <option value="negoce">Cohesif Négoce</option><option value="sport">Cohesif Sport</option><option value="net">Cohesif Net</option><option value="leasing">Cohesif Leasing</option>
+              </select></div>
+          </div>
+        </fieldset>
+        <fieldset class="pf-sec"><legend>Vos coordonnées</legend>
+          <div class="pf-grid">
+            <div class="pf-f"><label for="c-prenom">Prénom <i>*</i></label><input type="text" id="c-prenom" name="prenom" required autocomplete="given-name"></div>
+            <div class="pf-f"><label for="c-nom">Nom <i>*</i></label><input type="text" id="c-nom" name="nom" required autocomplete="family-name"></div>
+            <div class="pf-f"><label for="c-email">E-mail <i>*</i></label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
+            <div class="pf-f"><label for="c-tel">Téléphone <i>*</i></label><input type="tel" id="c-tel" name="telephone" required autocomplete="tel"></div>
+            <div class="pf-f"><label for="c-ville">Ville</label><input type="text" id="c-ville" name="ville" autocomplete="address-level2"></div>
+            <div class="pf-f"><label for="c-dispo">Disponibilité</label><input type="text" id="c-dispo" name="dispo" placeholder="Immédiate, préavis d’un mois…"></div>
+          </div>
+        </fieldset>
+        <fieldset class="pf-sec"><legend>Votre dossier</legend>
+          <label class="pf-file" for="c-cv"><input type="file" id="c-cv" name="cv" accept=".pdf,.doc,.docx,.odt,.rtf,.jpg,.jpeg,.png">
+            <span class="pf-file-t">Joindre votre CV</span><span class="pf-file-s">PDF, Word ou photo · 8 Mo maximum</span></label>
+          <div class="pf-grid" style="margin-top:16px">
+            <div class="pf-f pf-2"><label for="c-lien">Profil LinkedIn <span>facultatif</span></label><input type="url" id="c-lien" name="lien" placeholder="https://www.linkedin.com/in/…"></div>
+            <div class="pf-f pf-2"><label for="c-msg">Message <span>facultatif</span></label><textarea id="c-msg" name="message" rows="5"></textarea></div>
+          </div>
+        </fieldset>
+        <label class="pf-ok"><input type="checkbox" required id="c-ok">J’accepte que le Groupe Cohesif utilise ces informations pour étudier ma candidature. Elles sont effacées si ma candidature n’est pas retenue.</label>
+        <div class="pf-foot"><button type="submit" class="pf-btn">Envoyer ma candidature</button><p class="nr-msg" role="status" aria-live="polite"></p></div>
       </form>
     </div>
   </div>
@@ -1308,62 +1341,34 @@ nav.compact .nav-logo img { height:46px; }
     <div class="contact-layout">
       <div class="rv">
         <div class="s-eyebrow"><div class="s-eyebrow-line"></div><span>Sous-traitance</span></div>
-        <h2 class="s-title">Artisans,<br><em>travaillons ensemble</em></h2>
-        <p class="s-sub">Nos pôles BTP et Energy confient régulièrement des chantiers à des entreprises partenaires. Inscrivez-vous : nous vous appelons quand un chantier se présente dans votre secteur.</p>
+        <h2 class="s-title">Devenir<br><em>sous-traitant</em></h2>
+        <p class="s-sub">Cohesif BTP et Cohesif Energy font appel à des entreprises partenaires pour leurs chantiers. Référencez votre entreprise : nous vous consultons dès qu’un chantier correspond à votre métier et à votre secteur.</p>
         <div class="contact-info-blocks">
-          <div class="cinfo"><div class="cinfo-l">Ce que nous demandons</div><div class="cinfo-v">Assurance décennale et attestation URSSAF à jour</div><div class="cinfo-s">Un travail propre et des délais tenus</div></div>
-          <div class="cinfo"><div class="cinfo-l">Ce que nous offrons</div><div class="cinfo-v">Des chantiers réguliers près de chez vous</div><div class="cinfo-s">Un paiement dans les délais convenus</div></div>
+          <div class="cinfo"><div class="cinfo-l">Ce que nous demandons</div><div class="cinfo-v">Assurance décennale et attestation URSSAF à jour</div><div class="cinfo-s">Demandées avant toute intervention</div></div>
+          <div class="cinfo"><div class="cinfo-l">Ce que nous offrons</div><div class="cinfo-v">Des chantiers dans votre secteur</div><div class="cinfo-s">Conditions et délais de paiement fixés par écrit</div></div>
         </div>
       </div>
-      <form class="contact-form rv2 nr-form" id="nr-st" action="https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/sous-traitant" method="POST">
+      <form class="pf rv2" id="nr-st" action="https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/sous-traitant" method="POST" novalidate>
         <div class="nr-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-        <div class="form-row">
-          <div class="fld"><label for="s-ent">Entreprise *</label><input type="text" id="s-ent" name="entreprise" required autocomplete="organization"></div>
-          <div class="fld"><label for="s-contact">Votre nom *</label><input type="text" id="s-contact" name="contact" required autocomplete="name"></div>
-        </div>
-        <div class="form-row">
-          <div class="fld"><label for="s-tel">Téléphone *</label><input type="tel" id="s-tel" name="telephone" required autocomplete="tel"></div>
-          <div class="fld"><label for="s-email">E-mail</label><input type="email" id="s-email" name="email" autocomplete="email"></div>
-        </div>
-        <fieldset class="fld nr-metiers"><legend>Vos métiers *</legend>
-          <div class="nr-checks">
-            <label><input type="checkbox" name="metiers" value="gros_oeuvre">Maçonnerie, gros œuvre</label>
-            <label><input type="checkbox" name="metiers" value="terrassement">Terrassement, VRD</label>
-            <label><input type="checkbox" name="metiers" value="demolition">Démolition</label>
-            <label><input type="checkbox" name="metiers" value="charpente">Charpente</label>
-            <label><input type="checkbox" name="metiers" value="couverture">Couverture</label>
-            <label><input type="checkbox" name="metiers" value="etancheite">Étanchéité</label>
-            <label><input type="checkbox" name="metiers" value="facade">Façade, ravalement</label>
-            <label><input type="checkbox" name="metiers" value="isolation">Isolation</label>
-            <label><input type="checkbox" name="metiers" value="menuiserie">Menuiserie</label>
-            <label><input type="checkbox" name="metiers" value="platrerie">Plâtrerie, placo</label>
-            <label><input type="checkbox" name="metiers" value="peinture">Peinture</label>
-            <label><input type="checkbox" name="metiers" value="carrelage">Carrelage, sols</label>
-            <label><input type="checkbox" name="metiers" value="plomberie">Plomberie</label>
-            <label><input type="checkbox" name="metiers" value="cvc">Chauffage, clim</label>
-            <label><input type="checkbox" name="metiers" value="electricite">Électricité</label>
-            <label><input type="checkbox" name="metiers" value="pac">Pompe à chaleur</label>
-            <label><input type="checkbox" name="metiers" value="photovoltaique">Photovoltaïque</label>
-            <label><input type="checkbox" name="metiers" value="serrurerie">Serrurerie, métallerie</label>
-            <label><input type="checkbox" name="metiers" value="cuisine_sdb">Cuisine, salle de bain</label>
-            <label><input type="checkbox" name="metiers" value="nettoyage">Nettoyage</label>
-            <label><input type="checkbox" name="metiers" value="espaces_verts">Espaces verts</label>
-            <label><input type="checkbox" name="metiers" value="autre">Autre</label>
-          </div></fieldset>
-        <div class="form-row">
-          <div class="fld"><label for="s-cp">Code postal *</label><input type="text" id="s-cp" name="cp" required inputmode="numeric" maxlength="5" pattern="[0-9]{5}" autocomplete="postal-code"></div>
-          <div class="fld"><label for="s-ville">Ville</label><input type="text" id="s-ville" name="ville" autocomplete="address-level2"></div>
-        </div>
-        <div class="form-row">
-          <div class="fld"><label for="s-deps">Départements où vous intervenez</label><input type="text" id="s-deps" name="departements" placeholder="Ex. : 75, 92, 93, 94"></div>
-          <div class="fld"><label for="s-siret">SIRET</label><input type="text" id="s-siret" name="siret" inputmode="numeric"></div>
-        </div>
-        <div class="fld"><label for="s-msg">Votre activité (équipe, références…)</label><textarea id="s-msg" name="message"></textarea></div>
-        <div class="form-foot">
-          <button type="submit" class="form-submit">M’inscrire comme sous-traitant</button>
-          <p class="form-note">Nous vous demanderons votre assurance décennale et votre attestation URSSAF avant tout chantier.</p>
-        </div>
-        <p class="nr-msg" role="status" aria-live="polite"></p>
+        <fieldset class="pf-sec"><legend>Votre entreprise</legend>
+          <div class="pf-grid">
+            <div class="pf-f"><label for="s-ent">Raison sociale <i>*</i></label><input type="text" id="s-ent" name="entreprise" required autocomplete="organization"></div>
+            <div class="pf-f"><label for="s-siret">SIRET</label><input type="text" id="s-siret" name="siret" inputmode="numeric" maxlength="17"></div>
+            <div class="pf-f"><label for="s-contact">Interlocuteur <i>*</i></label><input type="text" id="s-contact" name="contact" required autocomplete="name"></div>
+            <div class="pf-f"><label for="s-tel">Téléphone <i>*</i></label><input type="tel" id="s-tel" name="telephone" required autocomplete="tel"></div>
+            <div class="pf-f pf-2"><label for="s-email">E-mail</label><input type="email" id="s-email" name="email" autocomplete="email"></div>
+          </div>
+        </fieldset>
+        <fieldset class="pf-sec"><legend>Corps de métier <i>*</i></legend><div class="pf-metiers"><div class="pf-mg"><p>Gros œuvre</p><label><input type="checkbox" name="metiers" value="gros_oeuvre">Maçonnerie</label><label><input type="checkbox" name="metiers" value="terrassement">Terrassement, VRD</label><label><input type="checkbox" name="metiers" value="demolition">Démolition, désamiantage</label><label><input type="checkbox" name="metiers" value="charpente">Charpente</label><label><input type="checkbox" name="metiers" value="couverture">Couverture</label><label><input type="checkbox" name="metiers" value="etancheite">Étanchéité</label><label><input type="checkbox" name="metiers" value="facade">Façade, ravalement</label></div><div class="pf-mg"><p>Second œuvre</p><label><input type="checkbox" name="metiers" value="isolation">Isolation</label><label><input type="checkbox" name="metiers" value="menuiserie">Menuiserie</label><label><input type="checkbox" name="metiers" value="platrerie">Plâtrerie, cloisons</label><label><input type="checkbox" name="metiers" value="peinture">Peinture</label><label><input type="checkbox" name="metiers" value="carrelage">Carrelage, sols</label><label><input type="checkbox" name="metiers" value="cuisine_sdb">Cuisine, salle de bain</label><label><input type="checkbox" name="metiers" value="serrurerie">Serrurerie, métallerie</label></div><div class="pf-mg"><p>Lots techniques</p><label><input type="checkbox" name="metiers" value="plomberie">Plomberie</label><label><input type="checkbox" name="metiers" value="cvc">Chauffage, climatisation</label><label><input type="checkbox" name="metiers" value="electricite">Électricité</label><label><input type="checkbox" name="metiers" value="pac">Pompe à chaleur</label><label><input type="checkbox" name="metiers" value="photovoltaique">Photovoltaïque</label></div><div class="pf-mg"><p>Services</p><label><input type="checkbox" name="metiers" value="nettoyage">Nettoyage</label><label><input type="checkbox" name="metiers" value="espaces_verts">Espaces verts</label><label><input type="checkbox" name="metiers" value="autre">Autre</label></div></div></fieldset>
+        <fieldset class="pf-sec"><legend>Zone d’intervention</legend>
+          <div class="pf-grid">
+            <div class="pf-f"><label for="s-cp">Code postal du siège <i>*</i></label><input type="text" id="s-cp" name="cp" required inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
+            <div class="pf-f"><label for="s-ville">Ville</label><input type="text" id="s-ville" name="ville" autocomplete="address-level2"></div>
+            <div class="pf-f pf-2"><label for="s-deps">Départements couverts</label><input type="text" id="s-deps" name="departements" placeholder="75, 92, 93, 94"><small>Laissez vide si vous intervenez seulement dans votre département.</small></div>
+            <div class="pf-f pf-2"><label for="s-msg">Effectif, références, qualifications (RGE, Qualibat…)</label><textarea id="s-msg" name="message" rows="4"></textarea></div>
+          </div>
+        </fieldset>
+        <div class="pf-foot"><button type="submit" class="pf-btn">Envoyer la demande de référencement</button><p class="nr-msg" role="status" aria-live="polite"></p></div>
       </form>
     </div>
   </div>
@@ -1485,7 +1490,10 @@ nav.compact .nav-logo img { height:46px; }
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var msg = form.querySelector('.nr-msg'), btn = form.querySelector('[type=submit]');
-      if(form.id === 'nr-st' && !form.querySelector('[name=metiers]:checked')){ msg.className = 'nr-msg err'; msg.textContent = 'Cochez au moins un métier.'; return; }
+      var manque = Array.prototype.filter.call(form.querySelectorAll('[required]'), function(el){ var bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)); el.classList.toggle('err', bad); return bad; });
+      if(manque.length){ msg.className = 'nr-msg err'; msg.textContent = manque[0].type === 'checkbox' ? 'Merci de cocher l’accord en bas du formulaire.' : 'Merci de compléter les champs marqués d’un astérisque.'; manque[0].focus(); return; }
+      if(form.id === 'nr-st' && !form.querySelector('[name=metiers]:checked')){ msg.className = 'nr-msg err'; msg.textContent = 'Indiquez au moins un corps de métier.'; return; }
+      var cp = form.querySelector('[name=cp]'); if(cp && !/^\d{5}$/.test(cp.value.trim())){ cp.classList.add('err'); msg.className = 'nr-msg err'; msg.textContent = 'Le code postal doit compter 5 chiffres.'; cp.focus(); return; }
       var f = form.querySelector('[type=file]');
       if(f && f.files[0] && f.files[0].size > 8 * 1024 * 1024){ msg.className = 'nr-msg err'; msg.textContent = 'Le fichier dépasse 8 Mo.'; return; }
       btn.disabled = true; msg.className = 'nr-msg'; msg.textContent = 'Envoi en cours…';
@@ -1498,9 +1506,13 @@ nav.compact .nav-logo img { height:46px; }
         .catch(function(){ btn.disabled = false; msg.className = 'nr-msg err'; msg.textContent = 'Connexion impossible. Vérifiez votre réseau et réessayez.'; });
     });
   }
-  envoyer(document.getElementById('nr-cand'), ['Merci, votre candidature est bien arrivée', 'La direction l’étudie et revient vers vous rapidement. Un e-mail de confirmation vient de vous être envoyé.']);
-  envoyer(document.getElementById('nr-st'), ['Merci, votre inscription est bien arrivée', 'Nous vous appelons dès qu’un chantier se présente dans votre secteur.']);
-  if(location.hash === '#merci'){ var d = document.createElement('div'); d.className = 'nr-done'; d.innerHTML = '<strong>Merci, c’est bien reçu</strong><p>Nous revenons vers vous rapidement.</p>'; var p = document.querySelector('#postuler .contact-form'); p.parentNode.replaceChild(d, p); }
+  var cv = document.getElementById('c-cv');
+  cv.addEventListener('change', function(){ var z = cv.closest('.pf-file'), f = cv.files[0];
+    z.classList.toggle('on', !!f); z.querySelector('.pf-file-t').textContent = f ? f.name : 'Joindre votre CV';
+    z.querySelector('.pf-file-s').textContent = f ? (f.size / 1048576).toFixed(1).replace('.', ',') + ' Mo · cliquer pour changer' : 'PDF, Word ou photo · 8 Mo maximum'; });
+  envoyer(document.getElementById('nr-cand'), ['Candidature reçue', 'Merci. Votre dossier a été transmis à la direction du groupe ; vous recevrez une réponse dans tous les cas. Un e-mail de confirmation vient de vous être envoyé.']);
+  envoyer(document.getElementById('nr-st'), ['Demande de référencement reçue', 'Merci. Nous vous contacterons pour compléter votre dossier (décennale, URSSAF) et dès qu’un chantier correspondra à votre métier et à votre secteur.']);
+  if(location.hash === '#merci'){ var d = document.createElement('div'); d.className = 'nr-done'; d.innerHTML = '<strong>Merci, c’est bien reçu</strong><p>Nous revenons vers vous rapidement.</p>'; var p = document.getElementById('nr-cand'); p.parentNode.replaceChild(d, p); }
 })();
 </script>
 

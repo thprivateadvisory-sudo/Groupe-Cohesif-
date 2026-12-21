@@ -1290,6 +1290,11 @@ nav.compact .nav-logo img { height:46px; }
   *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
   .rv,.rv2,.rv3 { opacity:1; transform:none; }
 }
+
+/* Navigation à 6 liens */
+.nav-center { gap:clamp(18px,2.6vw,44px); }
+.nav-center a { white-space:nowrap; }
+@media(max-width:1240px){ .nav-center a { letter-spacing:1.5px; font-size:11px; } }
 </style>
   <script src="/cohesif-lien.js" defer></script>
 </head>
@@ -1306,6 +1311,7 @@ nav.compact .nav-logo img { height:46px; }
     <a href="#equipe">Équipe</a>
     <a href="#news">Actualités</a>
     <a href="#partenaires">Partenaires</a>
+    <a href="/nous-rejoindre.html">Nous rejoindre</a>
   </div>
   <div class="nav-right">
     <a href="#contact" class="nav-btn">Contact</a>
@@ -1321,6 +1327,7 @@ nav.compact .nav-logo img { height:46px; }
   <a href="#equipe" onclick="toggleMobile()">Équipe</a>
   <a href="#news" onclick="toggleMobile()">Actualités</a>
   <a href="#partenaires" onclick="toggleMobile()">Partenaires</a>
+  <a href="/nous-rejoindre.html" onclick="toggleMobile()">Nous rejoindre</a>
   <a href="#contact" onclick="toggleMobile()">Contact</a>
 </div>
 
@@ -2035,7 +2042,7 @@ nav.compact .nav-logo img { height:46px; }
         <p class="s-sub">Nous structurons notre groupe et recherchons des profils engagés pour accompagner notre croissance.</p>
       </div>
       <div class="rv2">
-        <div class="jobs">
+        <div class="jobs" id="home-jobs">
 
           <div class="jobs-empty">
             <strong>Aucun poste ouvert actuellement</strong>
@@ -2044,8 +2051,9 @@ nav.compact .nav-logo img { height:46px; }
 
         </div>
 
-        <div style="text-align:center;margin-top:24px;">
-          <a href="#contact" class="cta-gold">Candidature spontanée</a>
+        <div style="text-align:center;margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+          <a href="/nous-rejoindre.html" class="cta-gold">Voir les offres et postuler</a>
+          <a href="/nous-rejoindre.html#sous-traitants" class="cta-gold" style="background:transparent;color:var(--navy);border:1px solid var(--navy);">Devenir sous-traitant</a>
         </div>
 
         <!-- Platform links -->
@@ -2155,7 +2163,7 @@ nav.compact .nav-logo img { height:46px; }
           <li><a href="#interview">Entretien</a></li>
           <li><a href="#news">Actualités</a></li>
           <li><a href="#partenaires">Partenaires</a></li>
-          <li><a href="#recrutement">Recrutement</a></li>
+          <li><a href="/nous-rejoindre.html">Nous rejoindre</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
@@ -2180,7 +2188,8 @@ nav.compact .nav-logo img { height:46px; }
           <li><a href="mailto:contact@groupecohesif.fr">Écrire au groupe</a></li>
           <li><a href="https://wa.me/33756855727" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           <li><a href="#contact">Formulaire</a></li>
-          <li><a href="#recrutement">Rejoindre le groupe</a></li>
+          <li><a href="/nous-rejoindre.html">Rejoindre le groupe</a></li>
+          <li><a href="/nous-rejoindre.html#sous-traitants">Devenir sous-traitant</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -2568,6 +2577,21 @@ const obs = new IntersectionObserver(entries=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
 },{threshold:.1});
 document.querySelectorAll('.rv,.rv2,.rv3').forEach(el=>obs.observe(el));
+
+// Offres en ligne (publiées depuis l'Espace du groupe)
+(function(){
+  var box = document.getElementById('home-jobs'); if(!box || !window.fetch) return;
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  fetch('https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/offres').then(function(r){ return r.json(); }).then(function(list){
+    if(!Array.isArray(list) || !list.length) return;
+    box.innerHTML = list.slice(0, 5).map(function(o){
+      return '<a class="job" href="/nous-rejoindre.html#offre-' + o.id + '"><div><div class="job-title">' + esc(o.titre) + '</div><div class="job-loc">'
+        + [o.contrat_label, o.lieu].filter(Boolean).map(esc).join(' · ') + '</div></div><span class="job-pole-tag">' + esc(o.pole_label) + '</span><span></span><span class="job-arr" aria-hidden="true">→</span></a>';
+    }).join('');
+  }).catch(function(){});
+})();
+// Mentions légales, confidentialité, CGU ouvertes depuis un lien (/#mentions…)
+(function(){ var k = location.hash.slice(1); if(['mentions','confidentialite','cgu'].indexOf(k) < 0) return; var a = document.querySelector('[data-open="' + k + '"]'); if(a) setTimeout(function(){ a.click(); }, 300); })();
 
 document.querySelector('.contact-form').addEventListener('submit', function(e) {
   var prenom = document.getElementById('f-prenom').value.trim();

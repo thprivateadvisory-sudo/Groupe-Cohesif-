@@ -5,7 +5,7 @@ sur Facebook et LinkedIn pour le Groupe Cohesif.
 
 ## Fonctionnement
 
-- **Fréquence** : 1 post par jour à 9h (heure de Paris)
+- **Fréquence** : 2 posts par jour, lancés à 8h et 16h UTC par un déclencheur externe (workflow_dispatch) ; ne pas rajouter de cron GitHub, il doublerait les posts
 - **Rotation** : les 10 filiales du groupe + le groupe en général (11 entités)
 - **Plateformes** : Facebook Page professionnelle + LinkedIn Organisation
 - **Contenu** : généré par Claude (Anthropic) en français, adapté à chaque filiale

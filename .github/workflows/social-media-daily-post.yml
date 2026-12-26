@@ -1,11 +1,9 @@
 name: Publication Réseaux Sociaux Quotidienne
 
 on:
-  schedule:
-    # 9h Paris (8h UTC hiver / 7h UTC été)
-    - cron: '0 8 * * *'
-    # 17h Paris (16h UTC hiver / 15h UTC été)
-    - cron: '0 16 * * *'
+  # Pas de « schedule » ici : un déclencheur externe lance déjà ce workflow
+  # (workflow_dispatch) à 8h et 16h UTC, à l'heure. Le cron GitHub s'y ajoutait
+  # avec plusieurs heures de retard et publiait chaque post en double.
   workflow_dispatch:
     inputs:
       business_unit:
